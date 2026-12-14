@@ -1,4 +1,4 @@
-# DART-Twin — Doorway-Anchored Repeatable Digital Twin
+# DART-Twin
 
 > **Namma Space Round 1 — Techfest 2026–27, IIT Bombay**
 > Indoor 3D Reconstruction & Interactive First-Person Walkthrough
@@ -12,23 +12,15 @@
 
 ---
 
-## 📖 Overview
+## Overview
 
-**DART-Twin** (Doorway-Anchored Repeatable Twin) is an engineering framework for creating **metric-accurate, interactive 3D digital twins of indoor environments** using ordinary consumer cameras — no LiDAR, no special hardware, no 3D software required.
+A Namma Space Round 1 prototype for reconstructing indoor spaces from photos and exploring them in a browser. Measured doorways are used to relate room scale and position.
 
-### Core Innovation: The Doorway Anchor Paradigm
-
-Consumer-grade indoor photogrammetry commonly fails due to three compounding failure modes:
-
-1. **Cumulative scale drift** — relative scale fractures between disconnected rooms
-2. **Feature starvation** — textureless drywall yields sparse tie-points and voids
-3. **Coordinate discontinuity** — narrow doorways break SfM triangulation across rooms
-
-DART-Twin solves this by treating **connecting doorways as rigid, metric calibration datums** rather than empty transit boundaries. Combined with a **4-Stage LoopAnchor Capture Protocol** and a **100-Point DART Quality Gate**, the pipeline guarantees captured datasets satisfy strict mathematical tolerances before computationally expensive reconstruction begins.
+The capture checklist and quality score help flag incomplete inputs before reconstruction. See the submission status below for what has and has not been tested.
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 DART-Twin/
@@ -60,7 +52,7 @@ DART-Twin/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 
@@ -122,7 +114,7 @@ conda environment automatically. If `pycolmap`/COLMAP is unavailable, the servic
 automatically falls back to the bundled **OpenCV SfM** engine (`reconstruction_service/chunk2.py`
 + `opencv_sfm.py`), which runs on CPU and still produces a real sparse PLY point cloud from real photos.
 
-## 🎮 CUDA + COLMAP + Anaconda — GPU Photogrammetry Setup
+## CUDA + COLMAP + Anaconda — GPU Photogrammetry Setup
 
 DART-Twin supports GPU-accelerated photogrammetric 3D model generation. On an NVIDIA GPU
 (detected RTX 3050, CUDA 13.x), the pipeline runs SfM feature extraction, exhaustive
@@ -181,7 +173,7 @@ same COLMAP GPU stages against `colmap_images` and write `dense/meshed.ply`. Bot
 activate the `dart-twin` conda environment before invoking `colmap.exe`.
 
 ---
-## 🏁 Round 1 Submission — End-to-End Run Guide
+## Round 1 Submission — End-to-End Run Guide
 
 This is the exact sequence to go from raw smartphone captures to a zero-install browser
 walkthrough, suitable for the Namma Space Round 1 demo.
@@ -269,7 +261,7 @@ produce a photoreal `.ply` splat scene, viewable alongside the walkable mesh twi
 | WebGL output asset | `public/models/dart_twin_reconstruction.ply` |
 
 ---
-## 📖 How to Use
+## How to Use
 
 ### 1. Create a Project
 
@@ -314,7 +306,7 @@ Click **"Explore in 3D Walkthrough"** to roam your reconstructed space with:
 
 ---
 
-## 📋 Sample Demonstration Data
+## Sample Demonstration Data
 
 A privacy-safe, pre-configured benchmark dataset is included at `data/test/`:
 
@@ -334,7 +326,7 @@ The sample demonstrates:
 
 ---
 
-## 🔧 API Endpoints
+## API Endpoints
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -354,7 +346,7 @@ The sample demonstrates:
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # TypeScript typecheck
@@ -377,7 +369,7 @@ node server/_test_api.cjs
 
 ---
 
-## 📊 Reconstruction Engines
+## Reconstruction Engines
 
 | Engine | Environment | Input | Output | Best For |
 |--------|-------------|-------|--------|----------|
@@ -402,7 +394,7 @@ node server/_test_api.cjs
 
 ---
 
-## 🎯 DART 100-Point Quality Gate
+## DART 100-Point Quality Gate
 
 Every capture is validated against four engineering pillars:
 
@@ -419,7 +411,7 @@ Every capture is validated against four engineering pillars:
 
 ---
 
-## ⚠️ Known Limitations & Round 1 Submission Status
+## Known Limitations & Round 1 Submission Status
 
 | Item | Status | Detail |
 |------|--------|--------|
@@ -443,7 +435,7 @@ Every capture is validated against four engineering pillars:
 
 ---
 
-## 🔐 Authentication
+## Authentication
 
 By default, the server runs in **demo mode** (`ENABLE_AUTH=false`) with an implicit demo session — no login required for single-user development.
 
@@ -461,7 +453,7 @@ Optional Supabase integration is available by setting `VITE_SUPABASE_URL` and `V
 
 ---
 
-## 🌍 Environment Variables
+## Environment Variables
 
 ### Frontend (`.env`)
 ```env
@@ -486,7 +478,7 @@ Copy `.env.example` → `.env` and `server/.env.example` → `server/.env` befor
 
 ---
 
-## 📦 Build for Production
+## Build for Production
 
 ```bash
 npm run build
@@ -496,7 +488,7 @@ The production bundle is generated in `dist/` and can be served with any static 
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -513,7 +505,7 @@ The production bundle is generated in `dist/` and can be served with any static 
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/your-feature`)
@@ -529,13 +521,13 @@ npm run lint && npm test && npm run test:py
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 🏆 Competition Context
+## Competition Context
 
 **Namma Space Round 1 — Techfest 2026–27, IIT Bombay**
 
