@@ -67,7 +67,7 @@ DART-Twin/
 
 ### Option 1: Frontend Only — Instant Demo (Recommended)
 
-Run the API server + frontend. Uses the **Calibrated Geometric Twin Engine** — works immediately with zero native dependencies.
+From the repository root, run `npm install` first, then start the API server and frontend. This demo uses the **Calibrated Geometric Twin Engine** without running native photogrammetry.
 
 ```bash
 # Terminal 1: Start the API server
