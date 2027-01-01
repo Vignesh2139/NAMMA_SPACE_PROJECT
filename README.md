@@ -65,7 +65,7 @@ DART-Twin/
 | NVIDIA GPU + CUDA driver | CUDA-capable | GPU-accelerated SfM, dense stereo, meshing |
 | Web browser | Chrome, Edge, Firefox, Safari | WebGL 2.0 support |
 
-### Option 1: Frontend Only — Instant Demo (Recommended)
+### Option 1: Frontend + API — Demo Without Native Photogrammetry (Recommended)
 
 From the repository root, run `npm install` first, then start the API server and frontend. This demo uses the **Calibrated Geometric Twin Engine** without running native photogrammetry.
 
